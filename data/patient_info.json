@@ -1,0 +1,37 @@
+{"P001": 
+    {"name": "Soumadiptya Chakraborty",
+     "age": 36,
+      "height": 163,
+       "weight": 72,
+        "bmi": 27.1,
+        "category": "overweight",
+        "gender": "M"
+    }, 
+ "P002": 
+    {"name": "Rituparna Majumdar",
+     "age": 30,
+      "height": 149,
+       "weight": 54,
+        "bmi": 24.3,
+        "category": "normal",
+        "gender": "F"
+    },
+  "P003": 
+    {"name": "Tanmoy Ganguly",
+     "age": 41,
+      "height": 170,
+       "weight": 100,
+        "bmi": 34.6,
+        "category": "obese",
+        "gender": "M"
+    },
+  "P004": 
+    {"name": "Aritree Goswami",
+     "age": 35,
+      "height": 168,
+       "weight": 79,
+        "bmi": 28,
+        "category": "overweight",
+        "gender": "F"
+    }
+}
