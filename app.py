@@ -2,11 +2,53 @@
 from fastapi import FastAPI, Path, HTTPException, Query
 import json
 from copy import deepcopy
+from pydantic import BaseModel, Field, computed_field
+from typing import Annotated, Literal, Optional
+from fastapi.responses import JSONResponse
+
+class Patient(BaseModel):
+    patient_id: Annotated[str, Field(..., description='id of the patient', examples=['P001'])]
+    name: Annotated[str, Field(..., max_length=50, title='Name of the patient',
+                                description='Provide patient name. Max=50 characters')]
+    age: Annotated[int, Field(..., ge=0, lt=120, strict=True)]
+    weight: float = Field(..., gt=0, description='weight in kgs')
+    height: Annotated[float, Field(..., strict=True, ge=0, le=3, description='height in metres')]
+    gender: Annotated[Literal['M', 'F', 'other'], Field(..., description="Patient gender. Allowed values - M/F/other")]
+
+    @computed_field
+    @property
+    def bmi(self) -> float:
+        bmi = self.weight/self.height**2
+        return round(bmi,2)
+
+    @computed_field
+    @property
+    def category(self) -> str:
+        if self.bmi < 18.5:
+            return "Underweight"
+        elif self.bmi < 25:
+            return "Normal"
+        elif self.bmi < 30:
+            return "Overweight"
+        else:
+            return "Obsese"
+
+class PatientUpdate(BaseModel):
+    name: Annotated[Optional[str], Field(default=None)]
+    age: Annotated[Optional[int], Field(default=None, gt=0)]
+    weight: Annotated[Optional[float], Field(default=None, gt=0)]
+    height: Annotated[Optional[float], Field(default=None, gt=0)]
+    gender: Annotated[Optional[Literal['M', 'F', 'other']], Field(default=None)]
+
 
 hello_app = FastAPI(description="A sample API")
 
 with open("./data/patient_info.json", "rb") as file:
     patient_data = json.load(file)
+
+def save_data(data):
+    with open("./data/patient_info.json", "w") as file:
+        json.dump(data, file, indent=2)
 
 @hello_app.get("/")
 def hello():
@@ -45,3 +87,31 @@ def sort_patients(sort_by: str = Query(default='height', description="Sort on th
     # Sort by key
     sorted_patient_data = sorted(patient_data_copy.values(), key=lambda x: x.get(sort_by, 'height'), reverse=order=="desc")
     return sorted_patient_data
+
+@hello_app.post("/create")
+def create_patient(patient: Patient):
+    # load existing patient data and validate if id already exists
+    patient_id = patient.patient_id.upper()
+    if patient_id in patient_data:
+        raise HTTPException(status_code=400, detail="Patient already exists")
+    # Create new patient data
+    patient_data[patient_id] = patient.model_dump(exclude=['patient_id'])
+    save_data(patient_data)
+    return JSONResponse(status_code=201, content={'message': f"Patient created successfully with details: {patient_data[patient_id]}"})
+
+@hello_app.put("/edit/{patient_id}")
+def update_patient_id(patient_id: str, patient_update: PatientUpdate):
+    if patient_id not in patient_data: 
+        raise HTTPException(status_code=404, detail='Patient ID not found')
+    else:
+        existing_patient_details = patient_data[patient_id]
+        updated_patient_data = patient_update.model_dump(exclude_unset=True)
+        for key, value in updated_patient_data.items():
+            existing_patient_details[key] = value
+        existing_patient_details['patient_id'] = patient_id
+        existing_patient_details_pydantic = Patient(**existing_patient_details)
+        patient_data[patient_id] = existing_patient_details_pydantic.model_dump(exclude='patient_id')
+    # Write new info
+    save_data(patient_data)
+    return JSONResponse(status_code=201, 
+                        content={'message': f"Patient updated successfully with details: {patient_data[patient_id]}"})

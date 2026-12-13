@@ -1,37 +1,56 @@
-{"P001": 
-    {"name": "Soumadiptya Chakraborty",
-     "age": 36,
-      "height": 163,
-       "weight": 72,
-        "bmi": 27.1,
-        "category": "overweight",
-        "gender": "M"
-    }, 
- "P002": 
-    {"name": "Rituparna Majumdar",
-     "age": 30,
-      "height": 149,
-       "weight": 54,
-        "bmi": 24.3,
-        "category": "normal",
-        "gender": "F"
-    },
-  "P003": 
-    {"name": "Tanmoy Ganguly",
-     "age": 41,
-      "height": 170,
-       "weight": 100,
-        "bmi": 34.6,
-        "category": "obese",
-        "gender": "M"
-    },
-  "P004": 
-    {"name": "Aritree Goswami",
-     "age": 35,
-      "height": 168,
-       "weight": 79,
-        "bmi": 28,
-        "category": "overweight",
-        "gender": "F"
-    }
+{
+  "P001": {
+    "name": "Soumadiptya Chakraborty",
+    "age": 36,
+    "weight": 70.5,
+    "height": 1.64,
+    "gender": "M",
+    "bmi": 26.21,
+    "category": "Overweight"
+  },
+  "P002": {
+    "name": "Rituparna Majumdar",
+    "age": 30,
+    "height": 1.49,
+    "weight": 54,
+    "bmi": 24.3,
+    "category": "normal",
+    "gender": "F"
+  },
+  "P003": {
+    "name": "Tanmoy Ganguly",
+    "age": 41,
+    "height": 1.7,
+    "weight": 100,
+    "bmi": 34.6,
+    "category": "obese",
+    "gender": "M"
+  },
+  "P004": {
+    "name": "Aritree Goswami",
+    "age": 35,
+    "height": 1.68,
+    "weight": 79,
+    "bmi": 28,
+    "category": "overweight",
+    "gender": "F"
+  },
+  "P005": {
+    "name": "Gora Majumdar",
+    "age": 70,
+    "weight": 49.0,
+    "height": 1.63,
+    "gender": "M",
+    "bmi": 18.44,
+    "category": "Underweight"
+  },
+  "P006": {
+    "name": "Moni Majumdar",
+    "age": 65,
+    "weight": 48.0,
+    "height": 1.54,
+    "gender": "F",
+    "bmi": 20.24,
+    "category": "Normal"
+  }
 }
